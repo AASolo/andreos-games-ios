@@ -63,6 +63,13 @@
         return out;
       },
     },
+    "night-flight": {
+      snap: function () { return { best: +read("andreos-night-flight-best") || 0 }; },
+      events: function (a, b) {
+        return Math.floor(b.best / 5) > Math.floor(a.best / 5)
+          ? [["✈️", "Новый рекорд в «Ночном рейсе»", "Очки: " + b.best]] : [];
+      },
+    },
     "HackQuest-3.0": {
       snap: function () {
         var d = []; try { d = JSON.parse(localStorage.getItem("hq_done_v4") || "[]"); } catch (e) {}
@@ -91,6 +98,7 @@
       "kimchi-gleba": { kimchiLevel: s.level, kimchiCoins: s.total },
       "HackQuest-3.0": { hackDone: s.done },
     }[id];
+    if (!m) return;
     var changed = false;
     for (var k in m) if ((m[k] || 0) > (gp[k] || 0)) { gp[k] = m[k]; changed = true; }
     if (changed) write("ap:gp", gp);
