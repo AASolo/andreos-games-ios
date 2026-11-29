@@ -20,6 +20,8 @@ const games = [
     text: "Собери кимчи по рецепту и накорми гостей.", tag: "Кулинария" },
   { id: "HackQuest-3.0", title: "HackQuest", cover: "og-image.png", accent: "#2bff7a",
     text: "Хакерская игра: 30 миссий на Python и секретный проект OBELISK.", tag: "Обучение" },
+  { id: "night-flight", title: "Ночной рейс", cover: "cover.png", accent: "#ffce70",
+    text: "Проведи бумажный самолётик через ночной город. Одно касание — выше.", tag: "Аркады" },
 ];
 const byId = Object.fromEntries(games.map(g => [g.id, g]));
 const url = g => `games/${g.id}/index.html`;

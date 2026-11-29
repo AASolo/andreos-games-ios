@@ -8,6 +8,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DIST="$ROOT/dist"
 OWNER="AASolo"
 GAMES=(doroga-v-okean ButerBashnya-1.0 kimchi-gleba HackQuest-3.0)
+LOCAL=(night-flight)
 VERSION="${VERSION:-$(date -u +%Y%m%d%H%M)}"
 
 TMP="$(mktemp -d)"
@@ -22,6 +23,14 @@ for g in "${GAMES[@]}"; do
   git clone -q --depth 1 "https://github.com/$OWNER/$g.git" "$TMP/$g"
   rm -rf "$TMP/$g/.git"
   cp -r "$TMP/$g" "$DIST/games/$g"
+done
+
+for g in "${LOCAL[@]}"; do
+  echo "→ $g (из games-local)"
+  cp -r "$ROOT/games-local/$g" "$DIST/games/$g"
+done
+
+for g in "${GAMES[@]}" "${LOCAL[@]}"; do
   f="$DIST/games/$g/index.html"
   # Игры живут внутри приложения: свои манифесты и service worker им не нужны,
   # зато нужна кнопка «Домой» (на iPhone в полноэкранном режиме нет «Назад»)
